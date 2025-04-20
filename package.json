@@ -1,0 +1,36 @@
+{
+  "name": "desk-inventory-gest",
+  "version": "1.0.0",
+  "description": "desk app for managing a simple inventory",
+  "main": "backend/index.js",
+  "scripts": {
+    "iniciar": "node backend/index.js",
+    "server": "nodemon backend/index.js",
+    "frontend": "cd frontend && npm run dev",
+    "electron": "electron .",
+    "start": "concurrently \"npm run server\" \"npm run frontend\" \"npm run electron\"",
+    "start2": "concurrently \"npm run server\" \"npm run frontend\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TochoJSG/deskAppNode.git"
+  },
+  "keywords": [
+    "desk",
+    "inventory",
+    "app",
+    "node"
+  ],
+  "author": "TochoJSG",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^34.2.0",
+    "electron-packager": "^17.1.2",
+    "nodemon": "^3.1.9",
+    "concurrently": "^8.2.1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "react-router-dom": "^7.1.5"
+  }
+}
