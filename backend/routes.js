@@ -14,8 +14,8 @@ router.use(cors());
 router.use(express.json());
 
 router.get('/productos',(req,res)=>{
-    inventoryManager.getProducts();
-    res.json(products);
+    return inventoryManager.getProducts();
+    //return fs.readFileSync(filePath);
 });
 
 router.get('/busca',(req,res)=>{//Cambiar metodo
@@ -44,9 +44,9 @@ router.get('/buscar',(req,res)=>{
 });
 
 router.post('/agrega', (req, res)=>{
-    const { name, price, quantity } = req.body;
+    const { name, price, quantity, barcode } = req.body;
 
-    if(!name || !price || !quantity) return res.status(400).json({ error: 'Todos los campos son obligatorios' });
+    if(!name || !price || !quantity || !barcode) return res.status(400).json({ error: 'Todos los campos son obligatorios' });
     
     try{// Leer productos actuales
         let products = [];
@@ -59,7 +59,8 @@ router.post('/agrega', (req, res)=>{
             id: products.length ? products[products.length-1].id+1 : 1,
             name,
             price,
-            quantity
+            quantity,
+            barcode
         };
         products.push(newProduct);// Agregar el nuevo producto
         fs.writeFileSync(filePath, JSON.stringify(products, null, 2));// Guardar el archivo actualizado; movi parametros
@@ -83,12 +84,11 @@ router.put('/actualiza', (req, res)=>{
             products = JSON.parse(data);
             if(!Array.isArray(products)){ return res.status(500).json({ error: 'El archivo JSON no contiene un array válido' }); }
         }else{ return res.status(404).json({ error:' No existe el archivo de datos'}) }
-
         //const index = products.findIndex(product => Number(product.id.trim()) === Number(idBusq.trim()));
         //let index=products.map(product=>product.id===idBusq);//const indexes = products.map((product, index)=>Number(product.id) === Number(idBusq) ? index : -1).filter(index=> index !== -1);     if(indexes.length===0) 
         let index = -1;
-        products.forEach((product, i)=>{   if(Number(product.id) === Number(idBusq)){  index = i;  }   });
-        if(index === -1){   return res.status(400).json({ error:' El Producto No exite '})   }
+        products.forEach( (product)=> (Number(product.id) === Number(idBusq))? index = idBusq : index);
+        if(index === -1){   return res.status(400).json({ error:' El Producto No exite ' + idBusq + '=' + index})   }//Aqui cae
         products[index] = {
             id: idBusq,
             name: nameProd,
@@ -98,7 +98,7 @@ router.put('/actualiza', (req, res)=>{
         fs.writeFileSync(filePath, JSON.stringify(products, null, 2));
         res.json({ producto : products[index] });
     }catch(error){
-        res.status(600).json({ error: 'Error al guardar el producto' });
+        res.status(600).json({ error: 'Error al guardar el producto'+error });
     }
 });//icacls "C:\Users\Jorge\Desktop\deskApp\backend\data\products.json" /grant "Todos:(F)" /T
 
@@ -110,50 +110,70 @@ router.post('/agregar',(req,res)=>{
 });
 
 router.put('/editar',(req,res)=>{
-    const updatedProduct = inventoryManager.updateProduct(parseInt(id), { name:req.name, price: parseFloat(price), quantity: parseInt(quantity) });
-    res.json({ mensaje: 'Producto actualizado',updatedProduct } || 'Producto no encontrado');
-    //console.log('Producto actualizado:', updatedProduct || 'Producto no encontrado');
-});
+    const { idBusq, nameProd, price, quantity } = req.body;
+    //return inventoryManager.updateProduct(parseInt(idBusq), { nameProd, price:parseFloat(price), quantity:parseInt(quantity) });
+    const fileContent = fs.readFileSync(filePath, 'utf-8');
+    const products = JSON.parse(fileContent);
+    let index = products.find(product => Number(product.id) === Number(idBusq) );
+    if(index !== -1) {
+        /*products[index] = { idBusq, ...{nameProd, price, quantity} };*/
+        products[index] = {
+            id: idBusq,
+            nameProd,
+            price: parseFloat(price),
+            quantity: parseInt(quantity)
+          };
+        fs.writeFileSync(filePath, JSON.stringify(products, null, 2), 'utf-8');
+        return res.json({ message:' Actualiado con exito '+products[index] });
+    }else{
+        return res.json({ error:'No se pudo actualizar'});
+    }
 
-router.put('/editarByName',(req,res)=>{
-    const updatedProduct = inventoryManager.updateProductByName(req.name, { name:req.name, price:parseFloat(price), quantity:parseInt(quantity) });
-    res.json({ mensaje: 'Producto actualizado',updatedProduct } || 'Producto no encontrado');
-    //console.log('Producto actualizado:', updatedProduct || 'Producto no encontrado');
 });
 
 router.delete('/eliminar',(req,res)=>{
-    const deletedProduct = inventoryManager.deleteProduct(parseInt(req.id));
-    res.json({ mensaje: 'Producto eliminado',deletedProduct } || 'Producto no encontrado');
-    //console.log('Producto eliminado:', deletedProduct || 'Producto no encontrado');
-});
-
-router.delete('/eliminarByName',(req,res)=>{
-    const { id } = req.params;
-    const idProducto = parseInt(id);// ***
-   
-    /*let products = fs.readFileSync(filePath, 'utf-8'); //);
-    let productos = JSON.parse(products);// ***/
-
-    let productos = JSON.parse(fs.readFileSync(filePath,'utf-8'));//sentencia sintetizada
-    let productoEncontrado = productos.map(p => p.id === idProducto);
-    
-    if(productoEncontrado){
-        let nuevosProductos = productos.filter(p => p.id !== idProducto);
-        fs.writeFileSync(filePath, JSON.stringify(nuevosProductos, null, 2));
-        res.json({ message : "Producto Borrado con exito" });
-        //return product;
+    const { idBusq } = req.body;
+    //return inventoryManager.deleteProduct(idBusq);
+    const fileContent = fs.readFileSync(filePath, 'utf-8');
+    const products = JSON.parse(fileContent);
+    let product = products.findIndex(product => Number(product.id) === Number(idBusq) );
+    if(product) {
+        products = products.filter(prod => prod.id !== idBusq);
+        fs.writeFileSync(filePath, JSON.stringify(products, null, 2), 'utf-8');
+        return res.json({ message:' Eliminado Exitosamente, espera los cambios'});
     }else{
-            res.json({error:"No se encontro el registro, este es el id de la URL::"+idProducto+"   "});
-            //return null;
-        }
+        return res.json({ error:'No se pudo eliminar producto'});
+    }
 });
 
-/*app.get('/about', (req, res) => {
-    res.json({ mensaje: '¡Hola desde Node.js!' });
-});*/
+router.put('/editarByName',(req,res)=>{
+    const { nameProd, price, quantity } = req.body;
+    return inventoryManager.updateProductByName(nameProd, { nameProd, price:parseFloat(price), quantity:parseInt(quantity) });
+});
 
-router.get('/*', (req, res) => {
-    res.json({ mensaje: '¡Hola desde Node.js!' });
+router.get('/busca-cb/:cb',(req,res)=>{
+    const cb = Number(req.params.cb);
+    if(fs.existsSync(filePath) ){
+        let data = fs.readFileSync(filePath,'utf-8');
+        let productos = JSON.parse(data);
+
+        let productoEncontrado = productos.find(producto => producto.barcode === cb);
+        if(productoEncontrado){
+            return res.send({ productoEncontrado })
+            //return res.status(200).json(productoEncontrado);
+        }
+        /*productos.map( (producto)=>{
+            if( producto.barcode === cb ){
+                //res.status(200).json(producto);
+                //return JSON.parse(producto);
+                return res.send({ producto })
+                //return JSON.stringify(producto);
+                //return producto;
+            }
+        });*/
+    }else{
+        res.status(400).json({message:"producto No hayado"});
+    }
 });
 
 module.exports = router;

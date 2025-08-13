@@ -1,4 +1,4 @@
-const readline = require('readline');
+/*const readline = require('readline');
 const inventoryManager = require('./backend/inventoryManager');//Backend
 
 const rl = readline.createInterface({
@@ -69,4 +69,4 @@ const menu = () => {
   });
 };
 
-menu();
+menu();*/

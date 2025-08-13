@@ -22,9 +22,9 @@ function Editar(){
         fetch(url,parametros)
             .then(response => response.json())//response.text()
             .then(data =>{
-                data.map((item)=>{
-                    if(item.name === nameProducto){
-                        setName(item.name);
+                data.map((item)=>{//Tra todos los productos
+                    if(item.name === nameProducto){//Del archivo si nombre del item es igual
+                        setName(item.name);//Valores actuales del producto se asignan
                         setPrice(parseFloat(item.price));
                         setQuantity(item.quantity);
                         setId(Number(item.id));
@@ -41,7 +41,7 @@ function Editar(){
             <input type='button' className="border p-2 m-1" value='Buscar' onClick={ buscaProducto } />
                 <br/>
             {
-                id&&name&&price&&quantity? <Update idBusqueda={id} name={name} price={price} quantity={quantity}/>:<p style={{display:'none'}}></p>
+                id&&name&&price&&quantity? <Update id={id} name={name} price={price} quantity={quantity}/>:<p style={{display:'none'}}></p>
             }
             {/*productos.map((prod)=>(prod.name === producto?  <Update />:<p style={{display:'none'}}></p>) )*/}
         </div>

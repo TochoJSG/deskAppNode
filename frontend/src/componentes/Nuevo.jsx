@@ -15,6 +15,7 @@ function Nuevo(){
     const [name, setName] = useState([]);
     const [price, setPrice] = useState([]);
     const [quantity, setQuantity] = useState([]);
+    const [barcode,setBarcode] = useState([]);
 
     /*const handleSubmit = ()=>{
       const producto = {name, price, quantity };
@@ -33,9 +34,8 @@ function Nuevo(){
           headers:{
             'Content-Type': 'application/json'
           },
-          body:JSON.stringify({ name, price, quantity })
+          body:JSON.stringify({ name, price, quantity, barcode })
         };
-
         fetch(urlJSON, detalles)
           .then((res) => res.json())
           .then((data) => alert('Producto agregado correctamente',data) )
@@ -47,6 +47,7 @@ function Nuevo(){
             <input type="text" name="name" placeholder="Nombre del producto" className="border p-2 m-1" onChange={(e) => setName(e.target.value)}/>
             <input type="number" name="price" placeholder="Precio" className="border p-2 m-1" onChange={(e) => setPrice(e.target.value)}/>
             <input type="number" name="quantity" placeholder="Cantidad" className="border p-2 m-1" onChange={(e) => setQuantity(e.target.value)} />
+            <input type="number" name="barcode" placeholder="Ingresa/Escanea el Codigo de barras" onChange={(e)=>setBarcode(e.target.value)} />
             <button className="bg-blue-500 text-white p-2" onClick={handleSubmit}>Agregar Producto</button>
         </div>
     );
@@ -56,8 +57,8 @@ function Nuevo(){
 export default Nuevo;
 /*
 {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, price, quantity }),
-        }
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name, price, quantity }),
+}
 */

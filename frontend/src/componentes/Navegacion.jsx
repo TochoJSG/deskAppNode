@@ -20,7 +20,7 @@ const Navegacion = ()=>{
                 <Link to="/eliminarByName">
                     Eliminar
                 </Link>
-            </div> 
+            </div>
         </div>
     );
 };

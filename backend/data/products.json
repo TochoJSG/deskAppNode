@@ -55,8 +55,23 @@
   },
   {
     "id": 10,
+    "name": "vasos",
+    "price": "66",
+    "quantity": "100",
+    "barcode": "333666"
+  },
+  {
+    "id": 11,
     "name": "Danna",
-    "price": "9999999999",
-    "quantity": "1"
+    "price": "999999",
+    "quantity": "1",
+    "barcode": "333666"
+  },
+  {
+    "id": 12,
+    "name": "tamara",
+    "price": "9999999",
+    "quantity": "1",
+    "barcode": "741258"
   }
 ]

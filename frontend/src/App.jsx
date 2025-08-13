@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 //import { useState } from 'react';
+import Header from './componentes/Header'
 import Bienvenida from './componentes/Bienvenida';
 import Productos from './componentes/Productos';
 import Producto from './componentes/Producto';
@@ -8,11 +9,11 @@ import Editar from './componentes/Editar';
 import Eliminar from './componentes/Eliminar';
 import About from './componentes/About';
 import Navegacion from './componentes/Navegacion';
+import Ventas from './componentes/Ventas';
 import './App.css';
 
 function App(){
   {/*const [mensaje, setMensaje] = useState('');
-
   const handleClick = async(endpoint)=>{// Función para manejar clics y hacer peticiones a la API
     try{
       const response = await fetch(`http://localhost:5000/api/${endpoint}`);
@@ -26,12 +27,14 @@ function App(){
 
   return (
       <div className="p-4">
+        <Header />
+        <Ventas/>
+          <br/>
         <Bienvenida />
         <Navegacion />
-        {/*<div></div>
-          <pre>{mensaje}</pre>*/}
+        {/*<div></div>       <pre>{mensaje}</pre>*/}
         <Routes>
-          <Route path="/" element={<Bienvenida />} />
+          {/*<Route path="/" element={<Bienvenida />} />*/}
           <Route path="/productos" element={<Productos />} />
           <Route path="/producto" element={<Producto />} />
           <Route path="/agregar" element={<Nuevo />} />

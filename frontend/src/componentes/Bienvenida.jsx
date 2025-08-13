@@ -1,10 +1,8 @@
 import '../../public/aplicacion.css';
-
 function Bienvenida(){
     return (
         <div>
-            <h1>Sistema Local para la gestion de Inventario</h1>
-            <p>Bienvenido a la de Comercializadora T</p>
+            <h1>Administra el Inventario <b>con Responsabilidad</b></h1>
         </div>
     );
 }

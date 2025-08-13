@@ -8,22 +8,17 @@ function Update(props){
     const [quantity, setQuantity] = useState([]);
 
     const update = ()=>{
-        const urlJSON = 'http://localhost:5000/api/actualiza';
+        const urlJSON = 'http://localhost:5000/api/editar';
+        setIdBusq(props.id);
         const parametros = {
             method:'PUT',
-            headers:{
-                'Content-Type':'application/json'
-            },
+            headers:{'Content-Type':'application/json'},
             body: JSON.stringify({ idBusq, nameProd, price, quantity }),
-        };
+        }; 
         fetch( urlJSON, parametros )
             .then( data=> data.json() )
-            .then( res=> alert(' Todo fine con la actualizacion ' + res.producto + ' ' + res.error) )
+            .then( res=> alert('Estado de la Actualizacion: ' + res.message + res.error) )
             .catch( error=> alert('Fallo Peticion: ' + error ) );
-    };
-    const procesoUpdate = () =>{
-        setIdBusq(props.idBusqueda);
-        update();
     };
     return(
         <div className="container">
@@ -32,7 +27,7 @@ function Update(props){
             <input className="border p-2 m-1" type="number" name="price" placeholder="Cantidad" onChange={(e) => setPrice(e.target.value)}/>
             <input className="border p-2 m-1" type="number" name="quantity" placeholder="Precio" onChange={(e) => setQuantity(e.target.value)}/>
             
-            <button className="bg-blue-500 text-white p-2" onClick={ procesoUpdate }>Actualizar Producto</button>
+            <button className="bg-blue-500 text-white p-2" onClick={ update }>Actualizar Producto</button>
         </div>
     );
 }
