@@ -27,7 +27,7 @@ const menu = () => {
           menu();
         });
         break;
-      case '3':
+      case '3': 
         rl.question('Ingrese el nombre del producto: ', (name) => {
           rl.question('Ingrese el precio del producto: ', (price) => {
             rl.question('Ingrese la cantidad del producto: ', (quantity) => {

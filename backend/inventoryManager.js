@@ -1,14 +1,28 @@
-const fs = require('fs');
-const path = require('path');
+/**
+ * Codigo con las funciones comprobadas en terminal
+ * https://Adming-Consulting.com
+ */
+/*const fs = require('fs');
+const path = require('path');*/
+import fs from 'fs';
+import path from 'path';
 
+/*const filePath = path.join(__dirname, 'data', 'products.json');
+//const filePath = './data/products.json';*/
+// Para reemplazar __dirname
+import { fileURLToPath } from 'url';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Ruta del archivo de productos
 const filePath = path.join(__dirname, 'data', 'products.json');
-//const filePath = '../data/products.json';
 
 const readProducts = () => {
-  const data = fs.readFileSync(filePath);
-  //return JSON.parse(data);
-  return data;
+  const data = fs.readFileSync(filePath, 'utf8');
+  return JSON.parse(data);
+  //return data;
 };
+
 
 const writeProducts = (products) => {
   fs.writeFileSync(filePath, JSON.stringify(products, null, 2));
@@ -81,7 +95,7 @@ const deleteProductByName = (id) => {
   }
 };
 
-module.exports = {
+export default {
   readProducts,
   getProducts,
   getProductById,

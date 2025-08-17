@@ -1,15 +1,17 @@
 {
   "name": "desk-inventory-gest",
   "version": "1.0.0",
-  "description": "desk app for managing a simple inventory",
-  "main": "backend/index.js",
+  "description": "Desk app for managing a simple inventory",
+  "main": "electron/main.js",
+  "type": "module",
   "scripts": {
-    "iniciar": "node backend/index.js",
     "server": "nodemon backend/index.js",
-    "frontend": "cd frontend && npm run dev",
-    "electron": "electron .",
-    "start": "concurrently \"npm run server\" \"npm run frontend\" \"npm run electron\"",
-    "start2": "concurrently \"npm run server\" \"npm run frontend\""
+    "dev:frontend": "vite",
+    "build:frontend": "vite build",
+    "preview:frontend": "vite preview",
+    "electron": "electron ./electron/main.js",
+    "dev": "concurrently \"npm run server\" \"npm run dev:frontend\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron ./electron/main.js\"",
+    "build": "npm run build:frontend && electron-packager . desk-inventory-gest --platform=win32 --arch=x64 --out=dist --overwrite"
   },
   "repository": {
     "type": "git",
@@ -19,18 +21,37 @@
     "desk",
     "inventory",
     "app",
-    "node"
+    "node",
+    "electron",
+    "vite",
+    "react"
   ],
   "author": "TochoJSG",
   "license": "ISC",
-  "devDependencies": {
-    "electron": "^34.2.0",
-    "electron-packager": "^17.1.2",
-    "nodemon": "^3.1.9",
-    "concurrently": "^8.2.1"
-  },
   "dependencies": {
     "cors": "^2.8.5",
+    "mysql": "^2.18.1",
+    "promise-mysql": "^5.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^8.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^28.3.3",
+    "electron-packager": "^17.1.2",
+    "eslint": "^9.19.0",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.18",
+    "globals": "^15.14.0",
+    "nodemon": "^3.1.9",
+    "vite": "^6.1.0",
+    "wait-on": "^7.0.1"
   }
 }

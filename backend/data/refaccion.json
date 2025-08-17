@@ -1,11 +1,11 @@
 [
-    { "id": 1, "name": "Laptop", "price": 1000, "quantity": 10 },
-    { "id": 2, "name": "Phone", "price": 500, "quantity": 20 },
-    { "id": 3, "name": "Tablet", "price": 300, "quantity": 15 },
-    { "id": 4, "name": "Router", "price": 1000, "quantity": 16 },
-    { "id": 5, "name": "Impresora", "price": 500, "quantity": 17 },
-    { "id": 6, "name": "Terminal", "price": 300, "quantity": 15 },
-    { "id": 7, "name": "Bocinas", "price": 1000, "quantity": 19 },
-    { "id": 8, "name": "KIT", "price": 500, "quantity": 18 },
-    { "id": 9, "name": "Switches", "price": 300, "quantity": 16 }
+    { "id": 1, "barcode": "111111", "name": "Laptop", "price": 1000, "quantity": 10 },
+    { "id": 2, "barcode": "222222", "name": "Phone", "price": 500, "quantity": 20 },
+    { "id": 3, "barcode": "333333", "name": "Tablet", "price": 300, "quantity": 15 },
+    { "id": 4, "barcode": "444444", "name": "Router", "price": 1000, "quantity": 16 },
+    { "id": 5, "barcode": "555555", "name": "Impresora", "price": 500, "quantity": 17 },
+    { "id": 6, "barcode": "666666", "name": "Terminal", "price": 300, "quantity": 15 },
+    { "id": 7, "barcode": "777777", "name": "Bocinas", "price": 1000, "quantity": 19 },
+    { "id": 8, "barcode": "888888", "name": "KIT", "price": 500, "quantity": 18 },
+    { "id": 9, "barcode": "999999", "name": "Switches", "price": 300, "quantity": 16 }
 ]

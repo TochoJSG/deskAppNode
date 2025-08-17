@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GESTOR</title>
+    <link rel="stylesheet" href="./bootstrap.min.css">
+    <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+    <div class="header">
+        <div>
+            <a href="comercializadora-tocha.com" target="_blank">
+                <img class="logo" src="../../src/assets/logo.png" alt="cargando..."/>
+            </a>
+        </div>
+        <div>
+            <h2 class="coorp">
+                Comercializadora Tocha
+            </h2>
+        </div>
+        <div>
+            <a href="comercializadora-tocha.com" target="_blank">
+                <img class="logo" src="../../src/assets/adming.jpg" alt="cargando..."/>
+            </a>
+        </div>
+    </div>
+
+
+    <div class="ventas">
+        <label>Escanea el Codigo de Barras del Producto</label>
+        <input id="enter-cb" class="enter-cb" type="number"
+            placeholder="Escanea el Codigo de Barras" ref="inputRef"
+            onchange="buscarProducto(e.target.value)"/>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Accion</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Monto</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {carrito.map((item) => (
+                <tr>
+                    <td class="idProducto">{item.id}</td>
+                    <td class="nombreProducto">{item.name}</td>
+                    <td class="precioProducto">{item.price}</td>
+                    <td>
+                        <button class="decrementaProd" onclick="disminuirCantidad(item.id)">-</button>
+                        <button class="aumentaProd" onclick=" aumentarCantidad(item.id)">+</button>
+                    </td>
+                    <td class="cantidadProducto">{item.quantity}</td>
+                    <td class="subtotal">{(item.price * item.quantity).toFixed(2)}</td>
+                </tr>
+            ))}
+
+        </tbody>
+        <tfoot>
+            <tr>
+                <th scope="row" col-span="5">Total</th>
+                <td class="total">{total.toFixed(2)}</td>
+            </tr>
+        </tfoot>
+    </table>
+    <div class="bloquecobro">
+        <select name="modo-pago" id="modo-pago" class="modo-pago">
+            <option>Efectivo</option>
+            <option>Tarjeta</option>
+            <option>Vale</option>
+        </select>
+        <button class="cobrar-btn" onclick="enviarVenta()">Cobrar</button>
+    </div>
+    </div>
+
+
+
+    <div>
+        <h1>Administra el Inventario <b>con Responsabilidad</b></h1>
+    </div>
+
+
+
+    <div class="controles">
+        <div class="btn">
+            <a href="/productos">Ver Todo</a>
+        </div> 
+        <div class="btn">
+            <a href="/producto">Buscar</a>
+        </div> 
+        <div class="btn">
+            <a href="/agregar">Agregar</a>
+        </div> 
+        <div class="btn">
+            <a href="/editarByName">Editar</a>
+        </div> 
+        <div class="btn">
+            <a href="/eliminarByName">
+                Eliminar
+            </a>
+        </div>
+    </div>
+
+
+</body>
+</html>
